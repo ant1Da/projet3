@@ -1,4 +1,5 @@
-﻿using System.Dynamic;
+﻿using System.Data.Common;
+using System.Dynamic;
 
 namespace Projet_3___Getters_Setters;
 
@@ -38,9 +39,21 @@ class Customer
 }
 class Order
 {
-    private int orderNumber {get; set;}
-    private double totalAmount {get; set;}
-    private bool isPaid {get; set;}
+    public int orderNumber
+    {
+        get {return orderNumber;}
+        set {orderNumber = value;}
+    }
+    public double totalAmount
+    {
+        get {return totalAmount;}
+        set {totalAmount = value;}
+    }
+    public bool isPaid
+    {
+        get {return isPaid;}
+        set {isPaid = value;}
+    }
 
     // GETTERS et SETTEURS
     public void getOrder()
@@ -97,6 +110,45 @@ class Supplier
         set {phone = value;}
     }
 }
+class Category
+{
+    public string name
+    {
+        get {return name;}
+        set {name = value;}
+    }
+    public string description
+    {
+        get {return description;}
+        set {description = value;}
+    }
+}
+class ProductId
+{
+    private static int nextId;
+    private int id;
+    private string name;
+    public string Name {get; set;}
+    private double price;
+    public double Price {get; set;}
+    public ProductId (string name, double price)
+    {
+        this.name = name;
+        this.price = price;
+        nextId++;
+        this.id = nextId;
+    }
+    public void getProductId()
+    {
+        Console.WriteLine($"{id} | {name} | {price}");
+    }
+    public void setProductId(string name, double price)
+    {
+        this.name = name;
+        this.price = price;
+        nextId++;
+    }
+}
 class Program
 {
     static void Main(string[] args)
@@ -110,8 +162,9 @@ class Program
         customer1.getCustomer();
 
         Order order1 = new Order();
-        order1.setOrder(1001, 350, true);
-        order1.getOrder();
+        order1.orderNumber = 1;
+        order1.totalAmount = 350;
+        order1.isPaid = true;
 
         Item item1 = new Item();
         item1.name = "Smartphone";
@@ -124,5 +177,21 @@ class Program
         supplier1.city = "Paris";
         supplier1.phone = "0102030405";
         Console.WriteLine($"Nom du fournisseur : {supplier1.name} | Ville : {supplier1.city} | Téléphone : {supplier1.phone}");
+
+        Category category1 = new Category();
+        category1.name = "Electronics";
+        category1.description = "Electronic devices";
+        Category category2 = new Category();
+        category2.name = "Books";
+        category2.description = "Books and literature";
+        Category category3 = new Category();
+        category3.name = "Clothing";
+        category3.description = "Clothes and accessories";
+        Console.WriteLine($"Nom : {category1.name} | Description : {category1.description}");
+        Console.WriteLine($"Nom : {category2.name} | Description : {category2.description}");
+        Console.WriteLine($"Nom : {category3.name} | Description : {category3.description}");
+
+        ProductId productId1 = new ProductId("Tablet",600);
+        productId1.getProductId();
     }
 }
