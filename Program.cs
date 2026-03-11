@@ -1,4 +1,6 @@
-﻿namespace Projet_3___Getters_Setters;
+﻿using System.Dynamic;
+
+namespace Projet_3___Getters_Setters;
 
 class Product
 {
@@ -59,6 +61,42 @@ class Order
         this.isPaid = p;
     }
 }
+class Item
+{
+    public string name
+    {
+        get {return name;}
+        set {name = value;}
+    }
+    public double price
+    {
+        get {return price;}
+        set {price = value;}
+    }
+    public int quantity
+    {
+        get {return quantity;}
+        set {quantity = value;}
+    }
+}
+class Supplier
+{
+    public string name
+    {
+        get {return name;}
+        set {name = value;}
+    }
+    public string city
+    {
+        get {return city;}
+        set {city = value;}
+    }
+    public string phone
+    {
+        get {return phone;}
+        set {phone = value;}
+    }
+}
 class Program
 {
     static void Main(string[] args)
@@ -70,5 +108,21 @@ class Program
         Customer customer1 = new Customer();
         customer1.setCustomer("Alice", "Martin", "alice@email.com");
         customer1.getCustomer();
+
+        Order order1 = new Order();
+        order1.setOrder(1001, 350, true);
+        order1.getOrder();
+
+        Item item1 = new Item();
+        item1.name = "Smartphone";
+        item1.price = 800;
+        item1.quantity = 25;
+        Console.WriteLine($"Nom : {item1.name} | Prix : {item1.price}$ | Quantité : {item1.quantity}");
+
+        Supplier supplier1 = new Supplier();
+        supplier1.name = "TechSupply";
+        supplier1.city = "Paris";
+        supplier1.phone = "0102030405";
+        Console.WriteLine($"Nom du fournisseur : {supplier1.name} | Ville : {supplier1.city} | Téléphone : {supplier1.phone}");
     }
 }
