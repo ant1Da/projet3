@@ -39,20 +39,23 @@ class Customer
 }
 class Order
 {
+    private int OrderNumber;
+    private double TotalAmount;
+    private bool IsPaid;
     public int orderNumber
     {
-        get {return orderNumber;}
-        set {orderNumber = value;}
+        get {return OrderNumber;}
+        set {OrderNumber = value;}
     }
     public double totalAmount
     {
-        get {return totalAmount;}
-        set {totalAmount = value;}
+        get {return TotalAmount;}
+        set {TotalAmount = value;}
     }
     public bool isPaid
     {
-        get {return isPaid;}
-        set {isPaid = value;}
+        get {return IsPaid;}
+        set {IsPaid = value;}
     }
 
     // GETTERS et SETTEURS
@@ -76,17 +79,20 @@ class Order
 }
 class Item
 {
-    public string name
+    private string name;
+    private double price;
+    private int quantity;
+    public string Name
     {
         get {return name;}
         set {name = value;}
     }
-    public double price
+    public double Price
     {
         get {return price;}
         set {price = value;}
     }
-    public int quantity
+    public int Quantity
     {
         get {return quantity;}
         set {quantity = value;}
@@ -94,33 +100,39 @@ class Item
 }
 class Supplier
 {
-    public string name
+    private string name;
+    private string city;
+    private string phone;
+
+    public string Name
     {
-        get {return name;}
-        set {name = value;}
+        get { return name; }
+        set { name = value; }
     }
-    public string city
+    public string City 
     {
-        get {return city;}
-        set {city = value;}
+        get { return city; }
+        set { city = value; }
     }
-    public string phone
+    public string Phone 
     {
-        get {return phone;}
-        set {phone = value;}
+        get { return phone; }
+        set { phone = value; }
     }
 }
 class Category
 {
+    private string Name;
+    private string Description;
     public string name
     {
-        get {return name;}
-        set {name = value;}
+        get {return Name;}
+        set {Name = value;}
     }
     public string description
     {
-        get {return description;}
-        set {description = value;}
+        get {return Description;}
+        set {Description = value;}
     }
 }
 class ProductId
@@ -165,18 +177,19 @@ class Program
         order1.orderNumber = 1;
         order1.totalAmount = 350;
         order1.isPaid = true;
+        order1.getOrder();
 
         Item item1 = new Item();
-        item1.name = "Smartphone";
-        item1.price = 800;
-        item1.quantity = 25;
-        Console.WriteLine($"Nom : {item1.name} | Prix : {item1.price}$ | Quantité : {item1.quantity}");
+        item1.Name = "Smartphone";
+        item1.Price = 800;
+        item1.Quantity = 25;
+        Console.WriteLine($"Nom : {item1.Name} | Prix : {item1.Price}$ | Quantité : {item1.Quantity}");
 
         Supplier supplier1 = new Supplier();
-        supplier1.name = "TechSupply";
-        supplier1.city = "Paris";
-        supplier1.phone = "0102030405";
-        Console.WriteLine($"Nom du fournisseur : {supplier1.name} | Ville : {supplier1.city} | Téléphone : {supplier1.phone}");
+        supplier1.Name = "TechSupply";
+        supplier1.City = "Paris";
+        supplier1.Phone = "0102030405";
+        Console.WriteLine($"Nom du fournisseur : {supplier1.Name} | Ville : {supplier1.City} | Téléphone : {supplier1.Phone}");
 
         Category category1 = new Category();
         category1.name = "Electronics";
